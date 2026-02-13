@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruang Kecil Untuk Kamu 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+background:linear-gradient(to bottom,#fff6f2,#f9d8e5);
+color:#4b2c2c;
+overflow-x:hidden;
+}
+
+section{
+min-height:100vh;
+padding:80px 20px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+opacity:0;
+transform:translateY(50px);
+transition:1s ease;
+}
+
+section.show{
+opacity:1;
+transform:translateY(0);
+}
+
+h1{font-size:3rem;color:#8b1e3f;margin-bottom:20px;}
+h2{color:#a8325c;margin-bottom:20px;}
+p{max-width:700px;line-height:1.8;margin-bottom:15px;}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:25px;
+background:#8b1e3f;
+color:white;
+cursor:pointer;
+transition:0.3s;
+margin-top:20px;
+}
+
+button:hover{
+background:#a8325c;
+transform:scale(1.05);
+}
+
+/* Polaroid */
+.gallery{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:30px;
+margin-top:40px;
+}
+
+.polaroid{
+background:white;
+padding:10px 10px 25px 10px;
+width:200px;
+box-shadow:0 15px 25px rgba(0,0,0,0.15);
+transform:rotate(-3deg);
+transition:0.4s;
+animation:float 4s ease-in-out infinite;
+}
+
+.polaroid:nth-child(2){transform:rotate(3deg);}
+.polaroid:nth-child(3){transform:rotate(-5deg);}
+.polaroid:nth-child(4){transform:rotate(4deg);}
+.polaroid:nth-child(5){transform:rotate(-2deg);}
+
+.polaroid:hover{
+transform:scale(1.1) rotate(0);
+}
+
+.polaroid img{
+width:100%;
+height:200px;
+object-fit:cover;
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+}
+
+/* Surprise */
+.secret{
+display:none;
+margin-top:40px;
+background:white;
+padding:40px;
+border-radius:20px;
+box-shadow:0 20px 40px rgba(0,0,0,0.1);
+}
+
+/* Falling Hearts */
+.heart{
+position:fixed;
+top:-10px;
+color:#ff6b81;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+to{transform:translateY(110vh);}
+}
+
+footer{
+background:#8b1e3f;
+color:white;
+padding:20px;
+text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<section>
+<h1>Hai My Baby 🤍</h1>
+<p>there is something special for you.</p>
+<p>Not goods. Not an expensive gift..</p>
+<p>but a small gift, just words from my heart to you.</p>
+<button onclick="scrollNext()">click if you love 💌</button>
+</section>
+
+<section>
+<h2>An Unplanned Beginning</h2>
+<p>At first, it was just a casual conversation. We probably didn't even realize we were starting something..</p>
+<p>From lighthearted jokes, it became a habit. From a habit, it became a feeling..</p>
+<p>and at that moment I found the right person, someone special, with a sincere heart, and friendly.</p>
+</section>
+
+<section>
+<h2>small moments that make us smile and become strong</h2>
+<p>Absurd laughter that makes no sense but lightens up the day.</p>
+<p>Cute pouting that ends up wanting a hug.</p>
+<p>Late-night conversations about the future, about life, about life plans, make us stronger..</p>
+<p>And simple sentences like, “Have you eaten yet? How are you today?” which are simple but show mutual concern for each other..</p>
+</section>
+
+<section>
+<h2>Things I Secretly Like About You</h2>
+<p>the way you pay attention to me, without seeming excessive.</p>
+<p>How to stay strong even when you're tired.</p>
+<p>How to be yourself without being fake.</p>
+<p>And the way you make me feel complete, without having to be someone else.</p>
+</section>
+
+<section>
+<h2>Our moments📸</h2>
+<div class="gallery">
+<div class="polaroid"><img src="https://uploads.onecompiler.io/44dgvy4hd/44dgwvgw7/7db3f7de-10a0-42cb-9818-2a6923f28868.jpg"><p>us and that little smile</p></div>
+<div class="polaroid"><img src="https://uploads.onecompiler.io/44dgvy4hd/44dgwvgw7/3154e051-8ce3-4e34-9264-901659a97744.jpg"><p>Eat Together</p></div>
+<div class="polaroid"><img src="https://uploads.onecompiler.io/44dgvy4hd/44dgwvgw7/8a5189ba-365b-4cb9-8da9-bcbbc8d7cfc0.jpg"><p>Best Foto</p></div>
+<div class="polaroid"><img src="https://uploads.onecompiler.io/44dgvy4hd/44dgwvgw7/2387e48a-9a9b-4f31-8c38-0ac95fb7a6ad.jpg"><p>Studying Together </p></div>
+<div class="polaroid"><img src="https://uploads.onecompiler.io/44dgvy4hd/44dgwvgw7/49cc6e95-8f6c-404b-8310-fab2cb183532.jpg"><p>our eyes</p></div>
+</div>
+</section>
+
+<section id="surprise">
+<h2>Don't Leave Yet...</h2>
+<p>There's one more thing I haven't told you..</p>
+<button onclick="openSecret()">Open Last Message 🤍</button>
+
+<div class="secret" id="secretBox">
+<h2>For you, My Miya </h2>
+<p>I'm not always perfect.</p>
+<p>If one day, I am sometimes stubborn. Sometimes I joke around too much, or disappoint you..</p>
+<p>But one thing I never mess around with: my feelings for you..</p>
+<p>Thanks for coming.</p>
+<p>Thanks for hanging in there..</p>
+<p>If you ever have a difficult day, I hope you remember...</p>
+<p>In this world, there is one person who is always grateful to have known you. (Me) </p>
+<p>And if I may hope for a little, may we still laugh and be together, and may we achieve our dreams together, in our stories and our shared hopes. .</p>
+<p style="font-size:1.5rem;">🤍</p>
+</div>
+</section>
+
+<footer>
+For you, my favorite girl, my beautiful girl, my cute girl, my sweetheart, my beloved, my dear, my honey, my babbbbyyyy.....
+</footer>
+
+<script>
+function scrollNext(){
+window.scrollBy({top:window.innerHeight,behavior:'smooth'});
+}
+
+function openSecret(){
+document.getElementById("secretBox").style.display="block";
+}
+
+// Scroll animation
+const sections=document.querySelectorAll("section");
+window.addEventListener("scroll",()=>{
+sections.forEach(section=>{
+const top=section.getBoundingClientRect().top;
+if(top<window.innerHeight-100){
+section.classList.add("show");
+}
+});
+
+// auto surprise at 95%
+if(window.scrollY+window.innerHeight>=document.body.scrollHeight*0.95){
+document.getElementById("secretBox").style.display="block";
+}
+});
+
+// falling hearts
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*3+2)+"s";
+heart.style.fontSize=(Math.random()*10+15)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>{heart.remove();},5000);
+},300);
+</script>
+
